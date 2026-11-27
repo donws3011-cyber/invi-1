@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+  <title>James & Sona | Wedding Invitation | 28·12·2026</title>
+  <meta name="description" content="You are cordially invited to the wedding of James Joseph and Sona Thomas on 28th December 2026 at St. Sebastian's Church, Adimali."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+    :root{
+      --cream:#fdf8f0;
+      --gold:#c9a84c;
+      --gold-l:#e8d08a;
+      --gold-d:#9a7030;
+      --blush:#f2d7d5;
+      --rose:#d4a5a5;
+      --text-dk:#3a2a1a;
+      --text-md:#6b4c3b;
+      --glass:rgba(253,248,240,0.82);
+    }
+
+    html,body{
+      width:100%;height:100%;
+      overflow:hidden;
+      background:var(--cream);
+      font-family:'Montserrat',sans-serif;
+    }
+
+    /* ═══════════════════════════════
+       GLOBAL BACKGROUND
+    ═══════════════════════════════ */
+    #global-bg{
+      position:fixed;inset:0;z-index:0;
+      background:
+        radial-gradient(ellipse at 15% 25%,rgba(242,215,213,.5) 0%,transparent 55%),
+        radial-gradient(ellipse at 85% 75%,rgba(201,168,76,.18) 0%,transparent 55%),
+        linear-gradient(160deg,#fdf8f0 0%,#f5e9d4 100%);
+      animation:bgBreath 10s ease-in-out infinite alternate;
+    }
+    @keyframes bgBreath{0%{filter:brightness(1);}100%{filter:brightness(1.04);}}
+
+    /* Couple walking image - animated */
+    #couple-img{
+      position:fixed;
+      bottom:0;
+      left:50%;
+      transform:translateX(-50%);
+      width:min(380px,90vw);
+      z-index:1;
+      opacity:0.18;
+      pointer-events:none;
+      animation:coupleWalk 6s ease-in-out infinite alternate,coupleAppear 2s ease forwards;
+      filter:sepia(30%) saturate(0.7) brightness(0.95);
+    }
+    @keyframes coupleWalk{
+      0%  {transform:translateX(-50%) translateY(0px) scale(1);}
+      100%{transform:translateX(-50%) translateY(-12px) scale(1.02);}
+    }
+    @keyframes coupleAppear{
+      from{opacity:0;}to{opacity:0.18;}
+    }
+
+    /* Particle canvas */
+    #pcanvas{
+      position:fixed;inset:0;
+      pointer-events:none;
+      z-index:2;
+    }
+
+    /* Petals */
+    .petal{
+      position:fixed;
+      border-radius:60% 40% 60% 40%/60% 60% 40% 40%;
+      pointer-events:none;
+      z-index:3;
+      animation:petalFall linear infinite;
+    }
+    @keyframes petalFall{
+      0%  {transform:translateY(-20px) rotate(0deg) translateX(0);opacity:.85;}
+      30% {transform:translateY(30vh) rotate(120deg) translateX(18px);opacity:.7;}
+      60% {transform:translateY(60vh) rotate(240deg) translateX(-14px);opacity:.5;}
+      100%{transform:translateY(110vh) rotate(360deg) translateX(8px);opacity:0;}
+    }
+
+    /* Hearts */
+    .heart-float{
+      position:fixed;font-size:14px;
+      pointer-events:none;z-index:10;
+      animation:heartRise linear forwards;
+    }
+    @keyframes heartRise{
+      0%  {transform:translateY(0) scale(1);opacity:.9;}
+      100%{transform:translateY(-75vh) scale(.3);opacity:0;}
+    }
+
+    /* Sparkle */
+    .sparkle{
+      position:fixed;
+      border-radius:50%;
+      pointer-events:none;z-index:4;
+      animation:spFade ease-in-out infinite;
+    }
+    @keyframes spFade{0%,100%{opacity:0;transform:scale(0);}50%{opacity:1;transform:scale(1);}}
+
+    /* ═══════════════════════════════
+       INTRO OVERLAY
+    ═══════════════════════════════ */
+    #intro{
+      position:fixed;inset:0;z-index:999;
+      display:flex;flex-direction:column;
+      align-items:center;justify-content:center;
+      gap:12px;
+      background:linear-gradient(160deg,#fdf8f0,#f5e9d4);
+      cursor:pointer;
+      transition:opacity 1.2s ease,visibility 1.2s ease;
+    }
+    #intro.gone{opacity:0;visibility:hidden;}
+
+    .intro-cross svg{animation:floatY 3s ease-in-out infinite;}
+    @keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+
+    .intro-title{
+      font-family:'Great Vibes',cursive;
+      font-size:clamp(44px,13vw,64px);
+      background:linear-gradient(135deg,var(--gold-d),var(--gold),var(--gold-l));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+      text-align:center;line-height:1.1;
+    }
+    .intro-sub{
+      font-family:'Cormorant Garamond',serif;
+      font-size:14px;font-style:italic;
+      color:var(--text-md);letter-spacing:2px;
+    }
+    .tap-rings{position:relative;width:60px;height:60px;margin-top:16px;}
+    .tap-ring{
+      position:absolute;inset:0;
+      border-radius:50%;
+      border:2px solid var(--gold);
+      animation:ringEx 2s ease-out infinite;
+    }
+    .tap-ring:nth-child(2){animation-delay:.7s;}
+    @keyframes ringEx{0%{transform:scale(.4);opacity:1;}100%{transform:scale(1.8);opacity:0;}}
+    .tap-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-d);margin-top:6px;}
+
+    /* ═══════════════════════════════
+       SLIDESHOW
+    ═══════════════════════════════ */
+    #slides-container{
+      position:fixed;inset:0;z-index:5;
+      overflow:hidden;
+    }
+
+    .slide{
+      position:absolute;inset:0;
+      display:flex;flex-direction:column;
+      align-items:center;justify-content:center;
+      padding:24px 20px;
+      opacity:0;
+      transform:translateX(60px) scale(.97);
+      transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1);
+      pointer-events:none;
+    }
+    .slide.active{
+      opacity:1;transform:translateX(0) scale(1);
+      pointer-events:all;
+    }
+    .slide.exit-left{
+      opacity:0;transform:translateX(-60px) scale(.97);
+    }
+
+    /* Glass card within slide */
+    .glass-card{
+      background:var(--glass);
+      backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+      border:1px solid rgba(201,168,76,.35);
+      border-radius:24px;
+      padding:32px 26px;
+      max-width:420px;width:100%;
+      box-shadow:0 12px 40px rgba(154,112,48,.13),0 2px 8px rgba(0,0,0,.04);
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .glass-card::before{
+      content:'';position:absolute;
+      inset:-1px;border-radius:24px;
+      background:linear-gradient(135deg,rgba(232,208,138,.4),transparent 50%,rgba(201,168,76,.2));
+      pointer-events:none;z-index:0;
+    }
+    .glass-card>*{position:relative;z-index:1;}
+
+    /* ─── Shared text styles ─── */
+    .s-eyebrow{font-size:9px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold-d);font-weight:500;margin-bottom:8px;}
+    .s-title{font-family:'Great Vibes',cursive;font-size:clamp(44px,12vw,62px);line-height:1.1;background:linear-gradient(135deg,var(--gold-d) 0%,var(--gold) 40%,var(--gold-l) 70%,var(--gold-d) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:200% 100%;animation:shimmer 4s linear infinite;}
+    @keyframes shimmer{0%{background-position:200% center;}100%{background-position:-200% center;}}
+    .s-amp{display:block;font-family:'Great Vibes',cursive;font-size:clamp(28px,8vw,38px);color:var(--rose);-webkit-text-fill-color:var(--rose);background:none;-webkit-background-clip:unset;background-clip:unset;animation:pulseS 2.5s ease-in-out infinite;}
+    @keyframes pulseS{0%,100%{transform:scale(1);}50%{transform:scale(1.1);}}
+    .s-body{font-size:13px;color:var(--text-md);line-height:1.9;font-weight:300;}
+
+    /* Divider */
+    .div-gold{display:flex;align-items:center;gap:8px;margin:14px 0;}
+    .div-gold .l{flex:1;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);}
+    .div-gold .d{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);flex-shrink:0;}
+    .div-gold .ds{width:4px;height:4px;background:var(--gold-l);transform:rotate(45deg);flex-shrink:0;}
+
+    /* ─── SLIDE 1: Cover ─── */
+    .cross-wrap{margin-bottom:12px;}
+    .cross-wrap svg{animation:floatY 3s ease-in-out infinite;filter:drop-shadow(0 4px 8px rgba(201,168,76,.4));}
+
+    /* ─── SLIDE 2: Date ─── */
+    .date-row{display:flex;align-items:baseline;justify-content:center;gap:0;}
+    .date-num{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,12vw,58px);font-weight:300;color:var(--gold-d);line-height:1;}
+    .date-sep{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold);padding:0 3px;}
+    .date-sub{font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;color:var(--text-md);letter-spacing:2px;margin-top:4px;}
+
+    /* Countdown */
+    .cd-wrap{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap;}
+    .cd-box{
+      text-align:center;min-width:56px;
+      background:linear-gradient(135deg,rgba(201,168,76,.14),rgba(201,168,76,.05));
+      border:1px solid rgba(201,168,76,.4);border-radius:14px;
+      padding:10px 8px 8px;
+      animation:popIn .5s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    @keyframes popIn{0%{transform:scale(.6);opacity:0;}100%{transform:scale(1);opacity:1;}}
+    .cd-num{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;color:var(--gold-d);display:block;line-height:1;}
+    .cd-lbl{font-size:7px;letter-spacing:2px;text-transform:uppercase;color:var(--text-md);display:block;margin-top:3px;}
+
+    /* ─── SLIDE 3: Venue ─── */
+    .venue-icon{font-size:38px;display:block;margin-bottom:10px;animation:floatY 3s ease-in-out infinite;}
+    .venue-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--text-dk);margin-bottom:6px;}
+    .map-btn{
+      display:inline-flex;align-items:center;gap:6px;
+      margin-top:16px;padding:11px 24px;
+      background:linear-gradient(135deg,var(--gold-d),var(--gold));
+      color:#fff;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+      text-decoration:none;border-radius:50px;
+      box-shadow:0 4px 18px rgba(154,112,48,.4);
+      transition:transform .2s,box-shadow .2s;
+    }
+    .map-btn:hover,.map-btn:active{transform:translateY(-3px);box-shadow:0 8px 28px rgba(154,112,48,.5);}
+
+    /* ─── SLIDE 4: Schedule ─── */
+    .timeline{list-style:none;position:relative;padding-left:22px;text-align:left;}
+    .timeline::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:linear-gradient(to bottom,transparent,var(--gold),transparent);}
+    .timeline li{position:relative;padding:0 0 16px 18px;font-size:12.5px;color:var(--text-md);font-weight:300;line-height:1.65;}
+    .timeline li::before{content:'';position:absolute;left:0;top:5px;width:8px;height:8px;border-radius:50%;background:var(--gold);border:2px solid var(--cream);box-shadow:0 0 0 2px var(--gold-l);}
+    .timeline li strong{display:block;font-weight:600;color:var(--text-dk);font-size:12px;letter-spacing:.4px;}
+
+    /* ─── SLIDE 5: Couple ─── */
+    .couple-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;}
+    .person-card{flex:1;min-width:110px;text-align:center;}
+    .avatar{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,rgba(201,168,76,.2),rgba(242,215,213,.4));border:2px solid rgba(201,168,76,.5);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:28px;animation:floatY 4s ease-in-out infinite;}
+    .person-name{font-family:'Great Vibes',cursive;font-size:30px;color:var(--gold-d);}
+    .person-of{font-size:10.5px;color:var(--text-md);margin-top:3px;line-height:1.6;}
+
+    /* ─── SLIDE 6: Blessing ─── */
+    .verse{font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;color:var(--text-md);line-height:1.9;margin-bottom:12px;}
+    .love-sig{font-family:'Great Vibes',cursive;font-size:30px;color:var(--gold-d);}
+
+    /* ═══════════════════════════════
+       NAV DOTS + ARROWS
+    ═══════════════════════════════ */
+    #nav-dots{
+      position:fixed;bottom:28px;left:50%;
+      transform:translateX(-50%);
+      display:flex;gap:8px;
+      z-index:20;
+    }
+    .nav-dot{
+      width:7px;height:7px;
+      border-radius:50%;
+      background:rgba(154,112,48,.3);
+      border:1px solid var(--gold-d);
+      cursor:pointer;
+      transition:background .3s,transform .3s;
+    }
+    .nav-dot.active{background:var(--gold);transform:scale(1.4);}
+
+    #btn-prev,#btn-next{
+      position:fixed;top:50%;
+      transform:translateY(-50%);
+      z-index:20;
+      background:rgba(253,248,240,.7);
+      backdrop-filter:blur(8px);
+      border:1px solid rgba(201,168,76,.4);
+      border-radius:50%;
+      width:38px;height:38px;
+      display:flex;align-items:center;justify-content:center;
+      cursor:pointer;
+      font-size:16px;color:var(--gold-d);
+      box-shadow:0 4px 12px rgba(154,112,48,.2);
+      transition:background .2s,transform .2s;
+      user-select:none;
+    }
+    #btn-prev{left:10px;}
+    #btn-next{right:10px;}
+    #btn-prev:hover,#btn-next:hover{background:rgba(201,168,76,.2);transform:translateY(-50%) scale(1.1);}
+
+    /* Slide counter */
+    #slide-counter{
+      position:fixed;top:16px;right:16px;z-index:20;
+      font-size:9px;letter-spacing:2px;text-transform:uppercase;
+      color:var(--gold-d);
+      background:rgba(253,248,240,.7);
+      backdrop-filter:blur(8px);
+      border:1px solid rgba(201,168,76,.3);
+      border-radius:20px;padding:5px 12px;
+    }
+
+    /* Progress bar */
+    #progress-bar{
+      position:fixed;top:0;left:0;
+      height:3px;z-index:21;
+      background:linear-gradient(to right,var(--gold-d),var(--gold),var(--gold-l));
+      transition:width .5s ease;
+      border-radius:0 2px 2px 0;
+    }
+
+    /* Music btn */
+    #musicBtn{
+      position:fixed;bottom:60px;right:14px;
+      width:40px;height:40px;border-radius:50%;
+      background:linear-gradient(135deg,var(--gold-d),var(--gold));
+      border:none;cursor:pointer;
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:0 4px 16px rgba(154,112,48,.4);
+      z-index:20;font-size:16px;
+      animation:floatY 3s ease-in-out infinite;
+      transition:transform .2s;
+    }
+    #musicBtn:hover{transform:scale(1.1);}
+
+    /* ═══════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════ */
+    @media(max-width:380px){
+      .glass-card{padding:24px 18px;}
+      .s-title{font-size:40px;}
+      .date-num{font-size:40px;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- Global background -->
+<div id="global-bg"></div>
+
+<!-- Couple walking silhouette -->
+<img id="couple-img" src="couple.png" alt="Bride and groom walking"/>
+
+<!-- Particle canvas -->
+<canvas id="pcanvas"></canvas>
+
+<!-- Intro overlay -->
+<div id="intro" onclick="openCard()">
+  <div class="intro-cross">
+    <svg width="44" height="54" viewBox="0 0 44 54" fill="none">
+      <rect x="18" y="0" width="8" height="54" rx="4" fill="url(#ig)"/>
+      <rect x="0" y="14" width="44" height="8" rx="4" fill="url(#ig)"/>
+      <defs><linearGradient id="ig" x1="0" y1="0" x2="44" y2="54" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#9a7030"/><stop offset="50%" stop-color="#c9a84c"/><stop offset="100%" stop-color="#e8d08a"/>
+      </linearGradient></defs>
+    </svg>
+  </div>
+  <div class="intro-title">James &amp; Sona<br/><span style="font-size:.55em;">Wedding Invitation</span></div>
+  <div class="intro-sub">28 · December · 2026</div>
+  <div class="tap-rings"><div class="tap-ring"></div><div class="tap-ring"></div></div>
+  <div class="tap-label">Tap to Open</div>
+</div>
+
+<!-- Slide counter -->
+<div id="slide-counter">1 / 6</div>
+
+<!-- Progress bar -->
+<div id="progress-bar" style="width:16.66%"></div>
+
+<!-- Navigation buttons -->
+<button id="btn-prev" aria-label="Previous" onclick="goSlide(-1)">‹</button>
+<button id="btn-next" aria-label="Next"     onclick="goSlide(1)">›</button>
+
+<!-- Dot navigation -->
+<div id="nav-dots">
+  <div class="nav-dot active" onclick="jumpSlide(0)"></div>
+  <div class="nav-dot"        onclick="jumpSlide(1)"></div>
+  <div class="nav-dot"        onclick="jumpSlide(2)"></div>
+  <div class="nav-dot"        onclick="jumpSlide(3)"></div>
+  <div class="nav-dot"        onclick="jumpSlide(4)"></div>
+  <div class="nav-dot"        onclick="jumpSlide(5)"></div>
+</div>
+
+<!-- Music btn -->
+<button id="musicBtn" onclick="toggleMood()" title="Mood">🎵</button>
+
+<!-- ═══ SLIDES ═══ -->
+<div id="slides-container">
+
+  <!-- SLIDE 1: Cover -->
+  <div class="slide active" id="slide-0">
+    <div class="glass-card">
+      <div class="cross-wrap">
+        <svg width="36" height="46" viewBox="0 0 36 46" fill="none">
+          <rect x="14" y="0" width="8" height="46" rx="4" fill="url(#cg0)"/>
+          <rect x="0" y="12" width="36" height="8" rx="4" fill="url(#cg0)"/>
+          <defs><linearGradient id="cg0" x1="0" y1="0" x2="36" y2="46" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#9a7030"/><stop offset="50%" stop-color="#c9a84c"/><stop offset="100%" stop-color="#e8d08a"/>
+          </linearGradient></defs>
+        </svg>
+      </div>
+      <p class="s-eyebrow">🕊 Together Forever 🕊</p>
+      <div class="s-title">James Joseph<span class="s-amp">&amp;</span>Sona Thomas</div>
+      <div class="div-gold"><div class="l"></div><div class="d"></div><div class="ds"></div><div class="d"></div><div class="l"></div></div>
+      <p class="s-body" style="font-family:'Cormorant Garamond',serif;font-size:14px;font-style:italic;">
+        Joyfully invite you to celebrate<br/>the holy sacrament of their marriage
+      </p>
+      <p style="margin-top:14px;font-size:10px;letter-spacing:2px;color:var(--gold-d);text-transform:uppercase;">Swipe → to continue</p>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: Date & Countdown -->
+  <div class="slide" id="slide-1">
+    <div class="glass-card">
+      <p class="s-eyebrow">✦ The Big Day ✦</p>
+      <div class="date-row">
+        <span class="date-num">28</span>
+        <span class="date-sep">·</span>
+        <span class="date-num">12</span>
+        <span class="date-sep">·</span>
+        <span class="date-num">2026</span>
+      </div>
+      <p class="date-sub">Monday · December · Two Thousand Twenty Six</p>
+      <div class="div-gold"><div class="l"></div><div class="d"></div><div class="l"></div></div>
+      <p class="s-eyebrow">⏳ Counting Down</p>
+      <div class="cd-wrap">
+        <div class="cd-box" style="animation-delay:.05s"><span class="cd-num" id="cd-d">--</span><span class="cd-lbl">Days</span></div>
+        <div class="cd-box" style="animation-delay:.15s"><span class="cd-num" id="cd-h">--</span><span class="cd-lbl">Hours</span></div>
+        <div class="cd-box" style="animation-delay:.25s"><span class="cd-num" id="cd-m">--</span><span class="cd-lbl">Mins</span></div>
+        <div class="cd-box" style="animation-delay:.35s"><span class="cd-num" id="cd-s">--</span><span class="cd-lbl">Secs</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: Venue -->
+  <div class="slide" id="slide-2">
+    <div class="glass-card">
+      <span class="venue-icon">⛪</span>
+      <p class="s-eyebrow">✦ Venue ✦</p>
+      <p class="venue-name">St. Sebastian's Church</p>
+      <div class="div-gold"><div class="l"></div><div class="d"></div><div class="l"></div></div>
+      <p class="s-body">
+        Adimali, Idukki District<br/>Kerala, India<br/><br/>
+        <span style="font-size:12px;">Holy Mass at <strong style="color:var(--gold-d);">8:00 AM</strong></span>
+      </p>
+      <div>
+        <a href="https://maps.google.com/?q=St+Sebastian+Church+Adimali+Kerala" class="map-btn" target="_blank" id="map-link">
+          📍 Get Directions
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: Schedule -->
+  <div class="slide" id="slide-3">
+    <div class="glass-card">
+      <p class="s-eyebrow">📅 Day Programme</p>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--text-dk);margin-bottom:16px;font-weight:400;">Schedule of Events</h2>
+      <ul class="timeline">
+        <li><strong>8:00 AM — Holy Mass</strong>St. Sebastian's Church, Adimali</li>
+        <li><strong>9:30 AM — Wedding Ceremony</strong>Exchange of vows &amp; sacred rings</li>
+        <li><strong>11:00 AM — Photo Session</strong>Cherishing memories together</li>
+        <li><strong>1:00 PM — Reception</strong>Celebration, feast &amp; joy</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: Couple -->
+  <div class="slide" id="slide-4">
+    <div class="glass-card">
+      <p class="s-eyebrow">💍 The Couple</p>
+      <div class="couple-row">
+        <div class="person-card">
+          <div class="avatar">🤵</div>
+          <p class="person-name">James</p>
+          <p class="person-of">S/o Joseph &amp; Mary<br/>Adimali</p>
+        </div>
+        <div style="font-family:'Great Vibes',cursive;font-size:40px;color:var(--rose);animation:pulseS 2.5s ease-in-out infinite;flex-shrink:0;">❤</div>
+        <div class="person-card">
+          <div class="avatar" style="animation-delay:.5s">👰</div>
+          <p class="person-name">Sona</p>
+          <p class="person-of">D/o Thomas &amp; Lilly<br/>Adimali</p>
+        </div>
+      </div>
+      <div class="div-gold" style="margin-top:16px;"><div class="l"></div><div class="d"></div><div class="l"></div></div>
+      <p class="s-body" style="font-size:12px;">Two souls, one journey —<br/>bound by love, faith &amp; grace.</p>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: Blessing -->
+  <div class="slide" id="slide-5">
+    <div class="glass-card">
+      <div style="font-size:32px;margin-bottom:12px;animation:floatY 3s ease-in-out infinite;">🕊️</div>
+      <p class="s-eyebrow">✦ God's Blessing ✦</p>
+      <div class="div-gold"><div class="l"></div><div class="d"></div><div class="l"></div></div>
+      <p class="verse">
+        "What God has joined together,<br/>let no one separate."<br/>
+        <span style="font-size:11px;letter-spacing:1px;">— Mark 10:9</span>
+      </p>
+      <div class="div-gold"><div class="l"></div><div class="d"></div><div class="l"></div></div>
+      <p class="s-body" style="margin-bottom:12px;">
+        Your presence &amp; blessings<br/>will make our day complete.
+      </p>
+      <p style="font-size:12px;color:var(--gold-d);font-weight:500;margin-bottom:4px;">With love,</p>
+      <p class="love-sig">James &amp; Sona</p>
+      <p style="font-size:9px;letter-spacing:2px;color:var(--rose);margin-top:10px;text-transform:uppercase;">28 · 12 · 2026 · Adimali</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ═══════════════════════════════
+   INTRO
+═══════════════════════════════ */
+function openCard(){
+  document.getElementById('intro').classList.add('gone');
+  for(let i=0;i<14;i++) setTimeout(spawnHeart,i*80);
+}
+
+/* ═══════════════════════════════
+   SLIDESHOW
+═══════════════════════════════ */
+const TOTAL=6;
+let cur=0,isAnim=false;
+
+function goSlide(dir){
+  const next=(cur+dir+TOTAL)%TOTAL;
+  if(isAnim||next===cur) return;
+  changeSlide(next,dir>0);
+}
+function jumpSlide(idx){
+  if(isAnim||idx===cur) return;
+  changeSlide(idx,idx>cur);
+}
+function changeSlide(next,forward){
+  isAnim=true;
+  const curEl=document.getElementById('slide-'+cur);
+  const nxtEl=document.getElementById('slide-'+next);
+
+  curEl.classList.add(forward?'exit-left':'');
+  if(!forward) curEl.style.transform='translateX(60px) scale(.97)';
+
+  nxtEl.style.transform=forward?'translateX(60px) scale(.97)':'translateX(-60px) scale(.97)';
+  nxtEl.style.opacity='0';
+  nxtEl.classList.add('active');
+
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{
+      nxtEl.style.transform='';
+      nxtEl.style.opacity='';
+      nxtEl.style.transition='opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)';
+    });
+  });
+
+  setTimeout(()=>{
+    curEl.classList.remove('active','exit-left');
+    curEl.style.transform='';
+    curEl.style.opacity='';
+    cur=next;
+    updateUI();
+    isAnim=false;
+  },720);
+}
+
+function updateUI(){
+  const pct=((cur+1)/TOTAL*100).toFixed(2)+'%';
+  document.getElementById('progress-bar').style.width=pct;
+  document.getElementById('slide-counter').textContent=(cur+1)+' / '+TOTAL;
+  document.querySelectorAll('.nav-dot').forEach((d,i)=>d.classList.toggle('active',i===cur));
+}
+
+/* Touch / swipe */
+let tsX=0;
+document.getElementById('slides-container').addEventListener('touchstart',e=>{tsX=e.touches[0].clientX;},{passive:true});
+document.getElementById('slides-container').addEventListener('touchend',e=>{
+  const dx=tsX-e.changedTouches[0].clientX;
+  if(Math.abs(dx)>40) goSlide(dx>0?1:-1);
+},{passive:true});
+
+/* Keyboard */
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown') goSlide(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp') goSlide(-1);
+});
+
+/* Auto-advance every 7s */
+let autoTimer=setInterval(()=>goSlide(1),7000);
+document.getElementById('slides-container').addEventListener('touchstart',()=>{clearInterval(autoTimer);autoTimer=setInterval(()=>goSlide(1),7000);},{passive:true});
+
+/* ═══════════════════════════════
+   COUNTDOWN
+═══════════════════════════════ */
+function tick(){
+  const wed=new Date('2026-12-28T09:00:00+05:30');
+  const diff=wed-new Date();
+  if(diff<=0){document.getElementById('cd-d').textContent='🎉';return;}
+  document.getElementById('cd-d').textContent=String(Math.floor(diff/86400000)).padStart(3,'0');
+  document.getElementById('cd-h').textContent=String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
+  document.getElementById('cd-m').textContent=String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+  document.getElementById('cd-s').textContent=String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+}
+tick(); setInterval(tick,1000);
+
+/* ═══════════════════════════════
+   PARTICLES
+═══════════════════════════════ */
+const cv=document.getElementById('pcanvas'),cx=cv.getContext('2d');
+function resizeCv(){cv.width=innerWidth;cv.height=innerHeight;}
+resizeCv();window.addEventListener('resize',resizeCv);
+
+class Pt{
+  constructor(){this.reset();}
+  reset(){
+    this.x=Math.random()*cv.width;
+    this.y=Math.random()*cv.height;
+    this.r=Math.random()*2.5+.5;
+    this.vx=(Math.random()-.5)*.35;
+    this.vy=Math.random()*.5+.15;
+    this.a=Math.random()*.45+.15;
+    this.c=Math.random()>.5?`rgba(201,168,76,${this.a})`:`rgba(212,165,165,${this.a})`;
+  }
+  update(){this.x+=this.vx;this.y+=this.vy;if(this.y>cv.height+8)this.reset();}
+  draw(){cx.beginPath();cx.arc(this.x,this.y,this.r,0,Math.PI*2);cx.fillStyle=this.c;cx.fill();}
+}
+const pts=Array.from({length:70},()=>new Pt());
+(function loop(){cx.clearRect(0,0,cv.width,cv.height);pts.forEach(p=>{p.update();p.draw();});requestAnimationFrame(loop);})();
+
+/* ═══════════════════════════════
+   PETALS
+═══════════════════════════════ */
+function mkPetal(){
+  const p=document.createElement('div');
+  p.className='petal';
+  p.style.left=Math.random()*100+'vw';
+  const dur=(Math.random()*7+9)+'s';
+  const del=(Math.random()*12)+'s';
+  p.style.animationDuration=dur;
+  p.style.animationDelay=del;
+  const h=Math.random()>.5?'345':'28';
+  p.style.background=`radial-gradient(ellipse at 30% 30%,hsla(${h},70%,85%,.85),hsla(${h},50%,70%,.55))`;
+  p.style.width=(Math.random()*8+7)+'px';
+  p.style.height=(Math.random()*10+10)+'px';
+  p.style.transform=`rotate(${Math.random()*360}deg)`;
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),22000);
+}
+setInterval(mkPetal,500);
+for(let i=0;i<10;i++) setTimeout(mkPetal,i*250);
+
+/* ═══════════════════════════════
+   SPARKLES
+═══════════════════════════════ */
+function mkSparkle(){
+  const s=document.createElement('div');
+  s.className='sparkle';
+  s.style.cssText=`left:${Math.random()*100}vw;top:${Math.random()*100}vh;width:${Math.random()*4+2}px;height:${Math.random()*4+2}px;background:${Math.random()>.5?'var(--gold-l)':'rgba(242,215,213,.8)'};animation-duration:${Math.random()*2+1.5}s;animation-delay:${Math.random()*2}s;`;
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),5000);
+}
+setInterval(mkSparkle,350);
+
+/* ═══════════════════════════════
+   HEARTS
+═══════════════════════════════ */
+function spawnHeart(){
+  const h=document.createElement('div');
+  h.className='heart-float';
+  h.textContent=['❤','💕','💖','💗','💝','✨'][Math.floor(Math.random()*6)];
+  h.style.left=(15+Math.random()*70)+'vw';
+  h.style.bottom='8vh';
+  h.style.animationDuration=(Math.random()*2+2.5)+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+}
+setInterval(()=>{if(Math.random()>.65)spawnHeart();},3500);
+
+/* ═══════════════════════════════
+   MOOD / TOUCH RIPPLE
+═══════════════════════════════ */
+function toggleMood(){
+  const b=document.getElementById('musicBtn');
+  b.textContent=b.textContent==='🎵'?'🎶':'🎵';
+  for(let i=0;i<8;i++) setTimeout(spawnHeart,i*120);
+}
+
+document.addEventListener('touchstart',e=>{
+  const t=e.touches[0];
+  const r=document.createElement('div');
+  r.style.cssText=`position:fixed;left:${t.clientX-20}px;top:${t.clientY-20}px;width:40px;height:40px;border-radius:50%;border:2px solid rgba(201,168,76,.55);pointer-events:none;z-index:999;animation:ringEx .8s ease-out forwards;`;
+  document.body.appendChild(r);
+  setTimeout(()=>r.remove(),900);
+},{passive:true});
+</script>
+</body>
+</html>
